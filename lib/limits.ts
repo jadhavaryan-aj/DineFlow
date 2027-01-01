@@ -47,21 +47,16 @@ export async function traffic(
     ]);
   if (typeof token !== "string" || token.length !== 36)
     return limit(["unknown", ip, 60]);
-  // Self-hosted guests share one source. Budget for 1,000 scans and
-  // ten polls each per minute, with headroom for refreshes.
-  const shared = ip === "local";
+  // A restaurant's Wi-Fi can put 1,000 guests behind one public IP.
+  // Allow ten polls each per minute plus headroom for refreshes.
   if (action === "open")
     return limit(
-      ["qr-source", ip, shared ? 1500 : 600],
+      ["qr-source", ip, 1500],
       ["qr-table", token, 150],
     );
   const read = action === "read";
   return limit(
-    [
-      read ? "read-source" : "write-source",
-      ip,
-      read ? (shared ? 15000 : 6000) : 1200,
-    ],
+    [read ? "read-source" : "write-source", ip, read ? 15000 : 1200],
     [read ? "table-reads" : "table-writes", token, read ? 3000 : 450],
     [
       read ? "guest-reads" : "guest-writes",

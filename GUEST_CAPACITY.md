@@ -6,6 +6,7 @@ Run these commands from the project root on the configured Mac. The tests requir
 DINE_STANDALONE=1 npm run build
 DF_GUESTS=500 bash tests/capacity.sh
 DF_GUESTS=1000 bash tests/capacity.sh
+DF_SHARED_WIFI=1 DF_STOCK=1 DF_GUESTS=1000 bash tests/capacity.sh
 ```
 
 Each run creates a temporary database, starts the production build on loopback, and removes the test database on exit. The fixture uses 12 table QR codes and 60 items in 16 categories. All guests must get distinct sessions from the API. Ten synchronized refreshes at six-second intervals exercise one fixed rate-limit window. Each guest then orders Butter Chicken and Kingfisher Premium together. The test checks the HTTP responses, session ownership, order counts and both station statuses. Any failed wave fails the run.
@@ -18,7 +19,7 @@ The 500-guest comparison completed 6,000 requests with zero failures. The 95th p
 
 The 1,000-guest run completed 12,000 requests with zero failures. The 95th percentile was 1,829 ms for opening, 1,058–1,338 ms across refresh waves and 1,726 ms for ordering. PostgreSQL contained 1,000 distinct ordering sessions and 1,000 orders with both stations assigned.
 
-The local server groups all guests under one source. Its per-minute limits are 1,500 opens, 15,000 reads and 1,200 writes. Per-table limits remain 150 opens, 3,000 reads and 450 writes. One QR code cannot admit 1,000 people in a minute. Per-guest limits and external IP limits are unchanged.
+The shared Wi-Fi test runs on loopback and simulates Vercel forwarding one public IP for all guests. It also verifies both inventory balances and deduction counts. Each source gets 1,500 opens, 15,000 reads and 1,200 writes per minute. Per-table limits remain 150 opens, 3,000 reads and 450 writes. One QR code cannot admit 1,000 people in a minute. Each guest session gets 60 reads and 20 writes per minute.
 
 Only public menu data is cached, keyed by restaurant for up to two seconds per server process. Menu edits invalidate the local entry after commit. Orders and session checks always use PostgreSQL.
 

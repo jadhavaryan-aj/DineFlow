@@ -29,6 +29,7 @@ const db = postgres({
 });
 assert.equal(url.username, "dine_web");
 const root = "http://127.0.0.1:31287";
+const sharedWifi = process.env.DF_SHARED_WIFI === "1";
 const testKey = randomBytes(32);
 let child, mail;
 async function start() {
@@ -47,6 +48,7 @@ async function start() {
     {
       env: {
         ...process.env,
+        ...(sharedWifi ? { VERCEL: "1" } : {}),
         PORT: "31287",
         HOSTNAME: "127.0.0.1",
         APP_ORIGIN: root,
@@ -85,7 +87,11 @@ const call = async (body, cookie = "") => {
   const start = performance.now();
   const res = await fetch(root + "/api", {
     method: "POST",
-    headers: { "Content-Type": "application/json", cookie },
+    headers: {
+      "Content-Type": "application/json",
+      cookie,
+      ...(sharedWifi ? { "x-vercel-forwarded-for": "192.0.2.42" } : {}),
+    },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(30000),
   });
