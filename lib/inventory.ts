@@ -179,16 +179,17 @@ export async function consume(
       "Insufficient stock. Reduce the quantity and retry.",
     );
     const [s] = await q(
-      "update stock set balance=balance-$2 where id=$1 and balance >= $2 returning balance",
-      [stock, used],
+      `with deducted as (
+         update stock set balance=balance-$2 where id=$1 and balance >= $2
+         returning id,balance
+       )
+       insert into stock_moves(restaurant_id,stock_id,order_id,kind,delta,balance)
+       select $3,id,$4,'Order',-$2::int,balance from deducted returning balance`,
+      [stock, used, r, order],
     );
     requireStock(
       s,
       "Insufficient stock. Check your cart and reduce the quantity.",
-    );
-    await q(
-      "insert into stock_moves(restaurant_id,stock_id,order_id,kind,delta,balance) values($1,$2,$3,'Order',$4,$5)",
-      [r, stock, order, -used, s.balance],
     );
   }
   return totals.size > 0;

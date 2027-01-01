@@ -28,6 +28,22 @@ async function demo() {
     );
   return db;
 }
+export function poolSize(host: string) {
+  // Per process. Keep direct PostgreSQL connections conservative.
+  return host.endsWith(".neon.tech") && host.split(".")[0].endsWith("-pooler")
+    ? 8
+    : 6;
+}
+function connect(url: string) {
+  const { hostname } = new URL(url);
+  return postgres(url, {
+    prepare: false,
+    max: poolSize(hostname),
+    connect_timeout: 5,
+    idle_timeout: 30,
+    ssl: hostname === "127.0.0.1" ? false : "verify-full",
+  });
+}
 export async function transaction<T>(
   work: (q: Query) => Promise<T>,
 ): Promise<T> {
@@ -38,16 +54,7 @@ export async function transaction<T>(
     );
   }
   if (!process.env.DATABASE_URL) throw Error("Missing database configuration");
-  const pool = (cache.pool ??= postgres(process.env.DATABASE_URL, {
-    prepare: false,
-    max: 6,
-    connect_timeout: 5,
-    idle_timeout: 30,
-    ssl:
-      new URL(process.env.DATABASE_URL).hostname === "127.0.0.1"
-        ? false
-        : "verify-full",
-  }));
+  const pool = (cache.pool ??= connect(process.env.DATABASE_URL));
   return (await pool.begin(async (tx) => {
     await tx.unsafe("set local search_path=dine,public");
     return work(async (s, p) => Array.from(await tx.unsafe(s, p as never[])));

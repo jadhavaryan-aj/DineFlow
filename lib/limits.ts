@@ -9,26 +9,25 @@ export type Limit = [group: string, scope: string, max: number];
 // Commit counters separately, including when validation or a business operation fails.
 export async function limit(...limits: Limit[]) {
   const minute = Math.floor(Date.now() / 60000);
+  if (!limits.length) return;
+  const keys = limits.map(([group, scope]) =>
+    [group, minute, createHash("sha256").update(scope).digest("hex")].join(":"),
+  );
   const hits = await transaction(async (q) => {
-    const counts = [];
-    for (const [group, scope] of limits) {
-      const key =
-        group +
-        ":" +
-        minute +
-        ":" +
-        createHash("sha256").update(scope).digest("hex");
-      const [r] = await q(
-        "insert into limits(key,hits) values($1,1) on conflict(key) do update set hits=limits.hits+1 returning hits",
-        [key],
-      );
-      counts.push(r.hits);
-    }
+    // Lock counters in a consistent order and return them in one round trip.
+    const rows = await q(
+      `insert into limits(key,hits)
+       select k, count(*)::int from jsonb_array_elements_text($1::text::jsonb) as v(k)
+       group by k order by k
+       on conflict(key) do update set hits=limits.hits+excluded.hits
+       returning key,hits`,
+      [JSON.stringify(keys)],
+    );
     if (Math.random() < 0.01)
       await q("delete from limits where created_at < now()-interval '2 hours'");
-    return counts;
+    return new Map(rows.map((row) => [row.key, row.hits]));
   });
-  if (hits.some((n, i) => n > limits[i][2])) throw new Throttled();
+  if (keys.some((key, i) => hits.get(key) > limits[i][2])) throw new Throttled();
 }
 export async function traffic(
   action: string,
