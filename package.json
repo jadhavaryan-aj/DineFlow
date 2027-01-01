@@ -1,0 +1,60 @@
+{
+  "name": "dineflow",
+  "version": "1.0.0",
+  "description": "DineFlow restaurant ordering with self-hosted PostgreSQL",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "NODE_ENV=test DATABASE_URL= node --import tsx --test tests/*.test.ts",
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint app lib components tests",
+    "check": "tsc --noEmit",
+    "browser": "node tests/browser.mjs",
+    "test:product": "npm run build && DF_PRODUCT=screens bash tests/capacity.sh && DF_PRODUCT=live bash tests/capacity.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/fraunces": "^6.0.3",
+    "@fontsource-variable/inter": "^6.0.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.97.0",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.1",
+    "otpauth": "^9.6.0",
+    "postgres": "^4.4.0",
+    "qrcode": "^1.5.4",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "sharp": "^0.35.6",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "age-encryption": "0.4.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3"
+  }
+}

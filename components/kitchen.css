@@ -1,0 +1,487 @@
+.kds {
+  --k-border: var(--border);
+  --rail: #eef0f3;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.dark .kds {
+  --rail: #191c20;
+}
+.dash:has(.focused) {
+  display: block;
+}
+.dash:has(.focused) :is(aside, .topline, .shade) {
+  display: none;
+}
+.dash:has(.focused) .workspace {
+  margin: 0 auto;
+  width: 96%;
+  padding: 24px 0;
+  max-width: none;
+}
+.prepTools,
+.prepIntro p,
+.prepControls,
+.prepControls button,
+.prepFind,
+.laneHead,
+.prepTop,
+.prepTimer,
+.prepStage,
+.prepNote,
+.advance,
+.awaitPickup,
+.lateLabel,
+.servedList h3,
+.servedList b,
+.prepWaiting,
+.newNotice,
+.allStages {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.prepTools,
+.prepTop {
+  justify-content: space-between;
+}
+.prepIntro p {
+  margin-top: 7px;
+  font-size: 13px;
+  gap: 7px;
+}
+.prepTools {
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.prepControls button,
+.prepFind {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  height: 44px;
+  border-radius: 11px;
+  justify-content: center;
+  padding: 0 13px;
+  font-size: 13px;
+  font-weight: 560;
+}
+.prepControls button svg {
+  height: 18px;
+  width: 18px;
+}
+.prepControls button[aria-pressed="true"] {
+  color: #138154;
+  background: #e6f7ef;
+  border-color: #ade2ca;
+}
+.prepFind {
+  color: var(--muted);
+  justify-content: start;
+}
+.dash .prepFind input {
+  border: 0;
+  padding: 0;
+  width: 158px;
+  background: transparent;
+  color: var(--ink);
+  outline: 0;
+}
+.prepFind:focus-within {
+  outline: 2px solid var(--orange);
+}
+.prepBoard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.prepLane {
+  background: var(--rail);
+  padding: 10px;
+  border-radius: 18px;
+}
+.incoming {
+  --accent: #c9430e;
+  --light: #ffebdf;
+  --button: #d94a10;
+}
+.cooking {
+  --accent: #275fba;
+  --light: #e2edff;
+  --button: #285eb9;
+}
+.pickup {
+  --accent: #087954;
+  --light: #d9f6e8;
+  --button: #107757;
+}
+.dark .incoming {
+  --accent: #ffa270;
+  --light: #522c1d;
+}
+.dark .cooking {
+  --accent: #9bc2ff;
+  --light: #203758;
+}
+.dark .pickup {
+  --accent: #78e4ba;
+  --light: #103d32;
+}
+.laneHead {
+  width: 100%;
+  padding: 6px 8px 15px;
+  font-size: 16px;
+  font-weight: 670;
+  letter-spacing: -0.35px;
+}
+.laneHead svg {
+  color: var(--accent);
+}
+.laneHead b {
+  border-radius: 9px;
+  font-size: 14px;
+  min-width: 30px;
+  padding: 4px 8px;
+  background: var(--light);
+  color: var(--accent);
+  margin-left: auto;
+}
+.prepCards {
+  display: grid;
+  gap: 12px;
+}
+.prepTicket,
+.laneEmpty,
+.servedList {
+  border-radius: 13px;
+  background: var(--panel);
+  border: 1px solid var(--k-border);
+  box-shadow: 0 2px 4px #17233006;
+}
+.prepTicket {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border-top: 4px solid var(--button);
+}
+.prepTop {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.prepTop h4 {
+  font-size: 21px;
+  font-weight: 710;
+  line-height: 1.16;
+  letter-spacing: -0.65px;
+}
+.prepTop small {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.prepTimer {
+  font-size: 14px;
+  font-weight: 660;
+  background: var(--light);
+  color: var(--accent);
+  padding: 6px 9px;
+  border-radius: 9px;
+  gap: 5px;
+}
+.overdue .prepTimer,
+.lateLabel {
+  color: #bd2727;
+  background: #ffebea;
+}
+.lateLabel {
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 640;
+  border-radius: 8px;
+}
+.prepStage {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.prepStage span {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: currentColor;
+}
+.prepList {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0 5px;
+  border-top: 1px dashed var(--border);
+}
+.prepList li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+.prepList li b {
+  flex-shrink: 0;
+  color: var(--accent);
+  background: var(--light);
+  font-weight: 680;
+  border-radius: 7px;
+  padding: 3px 6px;
+  text-align: center;
+  min-width: 32px;
+  font-size: 14px;
+}
+.prepNote {
+  background: #fff3cc;
+  color: #6f4308;
+  border-radius: 9px;
+  padding: 11px;
+  align-items: start;
+  font-size: 14px;
+  font-weight: 570;
+  white-space: pre-wrap;
+}
+.prepNote svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.advance,
+.awaitPickup {
+  width: 100%;
+  min-height: 47px;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 630;
+  background: var(--button);
+  color: white;
+  border-radius: 10px;
+  margin-top: auto;
+}
+.advance:active {
+  transform: scale(0.98);
+}
+.awaitPickup {
+  color: var(--accent);
+  background: var(--light);
+}
+.laneEmpty,
+.prepWaiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  gap: 12px;
+  min-height: 175px;
+  text-align: center;
+}
+.laneEmpty {
+  border-style: dashed;
+  box-shadow: none;
+  font-size: 13px;
+}
+.laneEmpty svg {
+  color: var(--accent);
+  background: var(--light);
+  padding: 11px;
+  height: 50px;
+  width: 50px;
+  border-radius: 16px;
+}
+.prepFilters {
+  display: none;
+}
+.newNotice,
+.allStages {
+  font-size: 13px;
+  font-weight: 600;
+  align-self: start;
+}
+.newNotice {
+  color: #9d3909;
+  background: #ffe8dc;
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+.singleLane {
+  grid-template-columns: 1fr;
+}
+.singleLane .prepCards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+.servedList {
+  padding: 20px 22px;
+}
+.servedList h3 {
+  margin: 0 0 16px;
+}
+.kds .servedList details {
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.kds .servedList summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.5fr auto 14px;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  padding: 15px 0;
+  margin: 0;
+}
+.servedList summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+}
+.servedList details[open] summary:after {
+  transform: rotate(225deg);
+}
+.servedList small {
+  font-size: 13px;
+}
+.servedList summary span:first-child {
+  font-weight: 620;
+  color: var(--ink);
+}
+.servedList b {
+  color: #14845a;
+  font-size: 13px;
+  gap: 5px;
+}
+.dark .servedList b {
+  color: #83daba;
+}
+.servedList details[open] {
+  padding-bottom: 16px;
+}
+.servedList .prepList {
+  padding: 12px;
+  background: var(--paper);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+@container (max-width:970px) {
+  .prepBoard {
+    gap: 10px;
+  }
+  .prepLane {
+    padding: 7px;
+  }
+  .prepTicket {
+    padding: 13px;
+    gap: 12px;
+  }
+  .prepTop h4 {
+    font-size: 18px;
+  }
+  .prepList li {
+    font-size: 15px;
+  }
+  .prepTimer {
+    font-size: 13px;
+    padding: 5px;
+  }
+  .laneHead {
+    font-size: 15px;
+    gap: 6px;
+  }
+}
+@container (max-width:770px) {
+  .prepBoard {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .prepCards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+  .prepFilters {
+    display: flex;
+    gap: 6px;
+    overflow: auto;
+    padding: 4px 0;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 2;
+  }
+  .prepFilters button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 10px 6px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .prepFilters button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--panel);
+  }
+  .kds {
+    gap: 14px;
+  }
+  .laneEmpty {
+    min-height: 76px;
+    flex-direction: row;
+  }
+  .laneEmpty svg {
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+  }
+  .prepControls {
+    width: 100%;
+  }
+  .prepFind {
+    flex: 1;
+    min-width: 0;
+  }
+  .dash .prepFind input {
+    width: 0;
+    flex: 1;
+    font-size: 16px;
+  }
+  .prepFind input::placeholder {
+    font-size: 13px;
+  }
+  .prepTop h4 {
+    font-size: 21px;
+  }
+  .prepList li {
+    font-size: 16px;
+  }
+  .prepTicket {
+    padding: 16px;
+  }
+  .soundBtn span {
+    display: none;
+  }
+  .kds .servedList summary {
+    grid-template-columns: 1fr 1fr auto 12px;
+    gap: 8px;
+  }
+  .servedList summary span:nth-child(3),
+  .servedList summary small:nth-child(4) {
+    display: none;
+  }
+  .servedList {
+    padding: 16px;
+  }
+  .allStages {
+    display: none;
+  }
+}

@@ -1,0 +1,618 @@
+.serviceBoard {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  --warm: #c54512;
+  --soft: #fff0e6;
+  --green: #107255;
+  --leaf: #dcf7ed;
+  --blue: #305fb6;
+  --ice: #e8efff;
+}
+.dark .serviceBoard {
+  --warm: #ff9f6f;
+  --soft: #492a1d;
+  --green: #84e5bd;
+  --leaf: #153e34;
+  --blue: #9cbcfe;
+  --ice: #23344d;
+}
+.floorHeader,
+.floorHeader p,
+.floorTools,
+.floorTools button,
+.floorAction,
+.floorNav,
+.floorNav button,
+.floorPanelHead,
+.floorSearch,
+.floorFilters,
+.tableTile div,
+.tableTile small,
+.tableFlags b,
+.floorTask,
+.taskInfo,
+.finishCall,
+.floorEmpty,
+.drawerTitle,
+.tableLink,
+.ticketHeading,
+.serviceTotal,
+.floorLines > div,
+.cancelFloor,
+.verifyHint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.floorHeader,
+.floorPanelHead,
+.drawerTitle,
+.ticketHeading,
+.serviceTotal,
+.floorTask {
+  justify-content: space-between;
+}
+.floorHeader p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.floorAction,
+.floorTools button,
+.cancelFloor,
+.tableLink,
+.finishCall {
+  min-height: 45px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-weight: 620;
+  justify-content: center;
+  font-size: 14px;
+}
+.floorTools button:not(.floorAction),
+.tableLink,
+.finishCall,
+.cancelFloor {
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.floorTools button svg {
+  width: 18px;
+  height: 18px;
+}
+.floorTools button[aria-pressed="true"] {
+  color: var(--green);
+  background: var(--leaf);
+}
+.floorAction {
+  background: #da4910;
+  color: white;
+}
+.floorAction.serve {
+  background: #117553;
+}
+.floorNav {
+  border-bottom: 1px solid var(--border);
+  gap: 18px;
+}
+.floorNav button {
+  padding: 12px 10px 14px;
+  color: var(--muted);
+  font-weight: 560;
+  position: relative;
+  min-height: 54px;
+}
+.floorNav button[aria-current] {
+  color: var(--warm);
+}
+.floorNav button[aria-current]:after {
+  position: absolute;
+  content: "";
+  height: 3px;
+  background: var(--orange);
+  width: 100%;
+  bottom: -1px;
+  border-radius: 5px;
+}
+.floorNav b,
+.taskCount {
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  padding: 2px 6px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--soft);
+  color: var(--warm);
+}
+.floorSummary,
+.floorSplit,
+.tableMap,
+.serviceList {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.floorSummary button,
+.floorPanel,
+.serviceTicket {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 17px;
+  box-shadow: 0 2px 4px #17233004;
+  padding: 20px;
+  min-width: 0;
+}
+.floorSummary button {
+  display: grid;
+  align-items: center;
+  text-align: left;
+  grid-template-columns: 48px 1fr;
+  column-gap: 15px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.floorSummary strong {
+  font-size: 27px;
+  color: var(--ink);
+  letter-spacing: -0.9px;
+  line-height: 1.3;
+}
+.serviceBoard i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  height: 40px;
+  width: 40px;
+  border-radius: 12px;
+}
+.floorSummary i {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+}
+.callIcon {
+  background: var(--soft);
+  color: var(--warm);
+}
+.billIcon,
+.blueTag {
+  background: var(--ice);
+  color: var(--blue);
+}
+.readyIcon,
+.floorTag.mint {
+  color: var(--green);
+  background: var(--leaf);
+}
+.floorSplit {
+  grid-template-columns: minmax(0, 1.6fr) minmax(340px, 1fr);
+  align-items: start;
+}
+.floorPanelHead {
+  min-height: 39px;
+  margin-bottom: 15px;
+}
+.floorSearch {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: min(44%, 215px);
+}
+.dash .floorSearch input {
+  padding: 0;
+  font-size: 13px;
+  flex: 1;
+  width: 0;
+  color: var(--ink);
+  outline: none;
+}
+.floorSearch:focus-within {
+  outline: 2px solid var(--orange);
+}
+.floorFilters {
+  margin-bottom: 18px;
+  gap: 6px;
+}
+.floorFilters button {
+  padding: 9px 16px;
+  background: var(--paper);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.floorFilters button[aria-pressed="true"] {
+  color: var(--panel);
+  background: var(--ink);
+}
+.tableMap,
+.serviceList {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 164px), 1fr));
+  gap: 12px;
+}
+.tableTile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  min-height: 132px;
+}
+.tableTile:hover,
+.floorSummary button:hover {
+  border-color: #e78454;
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.tableTile div,
+.tableTile small {
+  width: 100%;
+  justify-content: space-between;
+}
+.tableTile div {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 610;
+}
+.tableTile.Active {
+  background: color-mix(in srgb, var(--soft) 45%, var(--panel));
+  border-color: color-mix(in srgb, var(--orange) 32%, var(--border));
+}
+.tableTile.Active div {
+  color: var(--warm);
+}
+.tableTile.Closed div {
+  color: var(--muted);
+}
+.tableTile strong {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  margin-top: 7px;
+}
+.tableTile small,
+.floorTask small,
+.ticketHeading small {
+  font-size: 12px;
+}
+.tableTile .tableFlags {
+  justify-content: start;
+  gap: 7px;
+  margin-top: 5px;
+}
+.tableFlags b {
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--panel);
+  gap: 5px;
+}
+.tableFlags b:has(.lucide-hand-platter) {
+  color: var(--green);
+}
+.floorTask {
+  border-top: 1px solid var(--border);
+  padding: 15px 0;
+  width: 100%;
+  text-align: left;
+}
+.taskInfo {
+  text-align: left;
+  gap: 12px;
+}
+.taskInfo span {
+  flex: 1;
+}
+.taskInfo:disabled {
+  opacity: 1;
+  cursor: auto;
+}
+.taskInfo strong {
+  font-weight: 620;
+}
+.taskInfo small,
+.ticketHeading small {
+  margin-top: 3px;
+}
+.finishCall {
+  font-size: 13px;
+  gap: 5px;
+  padding: 9px 11px;
+  min-height: 42px;
+  color: var(--green);
+  background: var(--leaf);
+  border: 0;
+}
+.floorEmpty {
+  color: var(--muted);
+  justify-content: center;
+  min-height: 110px;
+  font-size: 13px;
+}
+.floorEmpty svg {
+  color: var(--green);
+}
+.serviceList {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  align-items: start;
+}
+.serviceTicket,
+.drawerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.serviceTicket {
+  padding: 16px;
+  background: var(--paper);
+  box-shadow: none;
+}
+.ticketHeading strong {
+  font-size: 17px;
+}
+.floorTag {
+  font-size: 12px;
+  font-weight: 630;
+  padding: 6px 10px;
+  border-radius: 18px;
+}
+.floorLines {
+  border-block: 1px dashed var(--border);
+  padding: 13px 0;
+  display: grid;
+  gap: 10px;
+}
+.floorLines span {
+  flex: 1;
+  font-weight: 520;
+}
+.floorLines b {
+  color: var(--muted);
+}
+.floorLines p {
+  color: #744608;
+  background: #fff0c8;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.serviceTotal strong {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+body:has(.floorDrawer[open]) {
+  overflow: hidden;
+}
+.floorDrawer {
+  margin: auto;
+  width: min(480px, 100%);
+  max-width: 100%;
+  border-radius: 22px;
+  max-height: 90dvh;
+  background: var(--panel);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 70px #0003;
+}
+.floorDrawer::backdrop {
+  background: #11161fb0;
+  backdrop-filter: blur(4px);
+}
+.drawerTitle {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  z-index: 1;
+}
+.drawerTitle button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.dash .drawerTitle h3 {
+  font-size: 21px;
+}
+.drawerContent {
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+}
+.tableLink {
+  justify-content: start;
+}
+.tableLink svg:last-child {
+  margin-left: auto;
+}
+.verifyAmount {
+  text-align: center;
+}
+.verifyAmount strong {
+  display: block;
+  font-size: 36px;
+  letter-spacing: -1px;
+}
+.verifyHint {
+  background: var(--soft);
+  color: var(--warm);
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.verifyHint svg {
+  flex-shrink: 0;
+}
+@container (max-width:900px) {
+  .floorSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .floorSummary button {
+    padding: 15px;
+    column-gap: 9px;
+  }
+  .floorSummary i {
+    width: 39px;
+    height: 39px;
+  }
+}
+@container (max-width:650px) {
+  .floorTools button:not(.floorAction) span {
+    display: none;
+  }
+  .floorTools button {
+    font-size: 13px;
+    padding: 10px;
+    gap: 5px;
+  }
+  .floorHeader {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .floorHeader p {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+  .dash .floorHeader h2 {
+    font-size: 25px;
+  }
+  .floorSummary {
+    gap: 8px;
+  }
+  .floorSummary button {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 7px;
+    padding: 12px;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+  .floorSummary strong {
+    font-size: 22px;
+  }
+  .floorSummary i {
+    height: 32px;
+    width: 32px;
+    border-radius: 10px;
+  }
+  .floorSummary svg {
+    width: 18px;
+  }
+  .floorPanel {
+    padding: 15px;
+  }
+  .tableMap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tableTile {
+    padding: 13px;
+    min-height: 120px;
+  }
+  .tableTile strong {
+    font-size: 18px;
+  }
+  .floorFilters button {
+    font-size: 12px;
+    flex: 1;
+    padding: 11px 5px;
+  }
+  .floorSearch {
+    width: 44%;
+    padding: 9px;
+  }
+  .dash .floorSearch input {
+    font-size: 16px;
+  }
+  .floorSearch input::placeholder {
+    font-size: 13px;
+  }
+  .floorNav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    gap: 0;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 0 4px env(safe-area-inset-bottom);
+    box-shadow: 0 -6px 20px #11182006;
+  }
+  .floorNav button {
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    min-height: 70px;
+    padding: 10px 0;
+    justify-content: center;
+  }
+  .floorNav button[aria-current]:after {
+    top: 0;
+    width: 36px;
+  }
+  .floorNav b {
+    position: absolute;
+    top: 5px;
+    left: 55%;
+    min-width: 18px;
+    font-size: 10px;
+    background: #d6450b;
+    color: white;
+    padding: 2px 5px;
+  }
+}
+@media (max-width: 800px) {
+  .dash:has(.serviceBoard) .workspace {
+    margin-top: 18px;
+    margin-bottom: calc(95px + env(safe-area-inset-bottom));
+  }
+  .serviceBoard {
+    gap: 15px;
+  }
+  .floorDrawer {
+    margin: auto auto 0;
+    border-radius: 24px 24px 0 0;
+  }
+}
+@media (max-width: 379px) {
+  .floorHeader {
+    align-items: start;
+  }
+  .floorHeader p {
+    font-size: 11px;
+  }
+  .floorTools {
+    gap: 5px;
+  }
+  .floorTools button {
+    padding: 9px 8px;
+  }
+  .floorSummary button {
+    padding: 10px;
+    font-size: 11px;
+  }
+}
+/* Keep transient confirmations above the service navigation. */
+body:has(.serviceBoard) [data-sonner-toaster][data-y-position="bottom"] {
+  bottom: calc(84px + env(safe-area-inset-bottom));
+}
+body:has(.serviceBoard) [data-sonner-toaster],
+body:has(.serviceBoard) [data-sonner-toast][data-type="success"],
+body:has(.serviceBoard) [data-sonner-toast][data-type="success"] * {
+  pointer-events: none !important;
+}
+.serviceBoard .floorSearch input {
+  border: 0;
+  background: transparent;
+}

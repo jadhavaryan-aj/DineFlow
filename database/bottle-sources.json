@@ -1,0 +1,102 @@
+{
+  "Kingfisher Premium": {
+    "page": "https://www.vipbottles.co.uk/product/kingfisher-lager-330ml/",
+    "url": "https://www.vipbottles.co.uk/wp-content/uploads/2024/02/Kingfisher-Lager-330ml.jpg",
+    "file": "0.src"
+  },
+  "Kingfisher Ultra": {
+    "page": "https://beerbasket.in/product/ultra-kingfisher/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Kingfisher-Ultra.jpg",
+    "file": "1.src"
+  },
+  "Budweiser Magnum": {
+    "page": "https://beerbasket.in/product/budweiser-magnum-strong/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Budweiser-Magnum-Strong.png",
+    "file": "2.src"
+  },
+  "Heineken Original": {
+    "page": "https://beerbasket.in/product/heineken/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Heineken-Beer.jpg",
+    "file": "3.src"
+  },
+  "Corona Extra": {
+    "page": "https://beerbasket.in/product/corona-extra/",
+    "url": "https://beerbasket.in/wp-content/uploads/2016/06/corona-extra-beer.jpg",
+    "file": "4.src"
+  },
+  "Johnnie Walker Black Label": {
+    "page": "https://beerbasket.in/product/johnnie-walker-black-label/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/johnnie-walker-black-label.jpg",
+    "file": "5.src"
+  },
+  "Chivas Regal 12": {
+    "page": "https://beerbasket.in/product/chivas-regal-12years/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Chivas-Regal-12years.jpg",
+    "file": "6.src"
+  },
+  "Jack Daniel’s Old No. 7": {
+    "page": "https://beerbasket.in/product/jack-daniels-old-no-7/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Jack-Daniels-Old-No-7.jpg",
+    "file": "7.src"
+  },
+  "Jameson Irish Whiskey": {
+    "page": "https://beerbasket.in/product/jameson-irish/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Jameson-Irish.jpg",
+    "file": "8.src"
+  },
+  "Glenfiddich 12": {
+    "page": "https://beerbasket.in/product/glenfiddich-12years/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Glenfiddich-12years.jpg",
+    "file": "9.src"
+  },
+  "Absolut Original": {
+    "page": "https://beerbasket.in/product/absolut/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Absolut-Vodka.jpg",
+    "file": "10.src"
+  },
+  "Smirnoff No. 21": {
+    "page": "https://beerbasket.in/product/smirnoff/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Smirnoff-Vodka.jpg",
+    "file": "11.src"
+  },
+  "Grey Goose": {
+    "page": "https://www.vipbottles.co.uk/product/grey-goose-vodka/",
+    "url": "https://www.vipbottles.co.uk/wp-content/uploads/2018/04/Grey-Goose-2.jpg",
+    "file": "12.src"
+  },
+  "Bombay Sapphire": {
+    "page": "https://beerbasket.in/product/bombay-sapphire-london-dry/",
+    "url": "https://beerbasket.in/wp-content/uploads/2022/02/bombay-sapphire-dry-gin.jpg",
+    "file": "13.src"
+  },
+  "Tanqueray London Dry": {
+    "page": "https://www.vipbottles.co.uk/product/tanqueray-gin-70cl/",
+    "url": "https://www.vipbottles.co.uk/wp-content/uploads/2021/05/Tanqueray-Gin-70cl.jpg",
+    "file": "14.src"
+  },
+  "Hendrick’s Gin": {
+    "page": "https://www.vipbottles.co.uk/product/hendricks-gin/",
+    "url": "https://www.vipbottles.co.uk/wp-content/uploads/2018/05/Hendrick_s-Gin-2.jpg",
+    "file": "15.src"
+  },
+  "Old Monk XXX": {
+    "page": "https://beerbasket.in/product/old-monk/",
+    "url": "https://beerbasket.in/wp-content/uploads/2021/11/Old-Monk-Rum.jpg",
+    "file": "16.src"
+  },
+  "Bacardí Carta Blanca": {
+    "page": "https://www.vipbottles.co.uk/product/bacardi-carta-blanca/",
+    "url": "https://www.vipbottles.co.uk/wp-content/uploads/2018/05/Bacardi-Carta-Blanca-1.jpg",
+    "file": "17.src"
+  },
+  "Jose Cuervo Especial Gold": {
+    "page": "https://www.vipbottles.co.uk/product/jose-cuervo-gold-tequila-70cl/",
+    "url": "https://www.vipbottles.co.uk/wp-content/uploads/2020/09/Jose-Cuervo-Gold-Tequila-70cl.jpg",
+    "file": "18.src"
+  },
+  "Patrón Silver": {
+    "page": "https://www.vipbottles.co.uk/product/patron-silver/",
+    "url": "https://www.vipbottles.co.uk/wp-content/uploads/2018/04/Patron-5.jpg",
+    "file": "19.src"
+  }
+}

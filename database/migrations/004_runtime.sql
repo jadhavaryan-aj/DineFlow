@@ -1,0 +1,47 @@
+-- Applied by the migration owner, after provisioning the non-owner dine_web login.
+set search_path=dine,public;
+grant usage on schema dine to dine_web;
+grant select,insert,delete on logins to dine_web;
+grant select,insert,update,delete on verifications,limits to dine_web;
+grant select,insert,update on accounts to dine_web;
+grant select,insert on photos to dine_web;
+grant select,insert(id,email) on profiles to dine_web;
+create policy profile_read on profiles for select to dine_web using(true);
+create policy profile_add on profiles for insert to dine_web with check(admin=false);
+create policy rate_counters on limits to dine_web using(true);
+grant select on restaurants,restaurant_members,subscriptions,subscription_plans to dine_web;
+grant insert(name),update(state) on restaurants to dine_web;
+grant insert,update(role) on restaurant_members to dine_web;
+grant insert(restaurant_id),update(plan,paid,expires) on subscriptions to dine_web;
+grant update(price) on subscription_plans to dine_web;
+grant select,insert,update(done) on requests to dine_web;
+grant select,insert on audit_logs to dine_web;
+grant select(restaurant_id,created_at) on orders to dine_web;
+grant select,update(label) on restaurant_tables to dine_web;
+grant select,insert on table_sessions to dine_web;
+create policy qr_lookup on restaurant_tables for select to dine_web using(token=nullif(current_setting('app.qr',true),'')::uuid);
+create policy qr_lock on restaurant_tables for update to dine_web using(token=nullif(current_setting('app.qr',true),'')::uuid) with check(false);
+create policy guest_session on table_sessions to dine_web using(exists(select 1 from restaurant_tables t where t.id=table_id and t.available));
+create policy directory on restaurants for select to dine_web using(true);
+create policy onboarding on restaurants for insert to dine_web with check(state='pending');
+create policy restaurant_state on restaurants for update to dine_web using(current_setting('app.platform',true)='yes');
+create policy members_read on restaurant_members for select to dine_web using(true);
+create policy add_member on restaurant_members for insert to dine_web with check(
+ (role='owner' and user_id=nullif(current_setting('app.actor',true),'')::uuid) or
+ (role<>'owner' and restaurant_id=nullif(current_setting('app.managed',true),'')::uuid));
+create policy change_member on restaurant_members for update to dine_web using(role<>'owner' and restaurant_id=nullif(current_setting('app.managed',true),'')::uuid) with check(role<>'owner');
+create policy view_subscription on subscriptions for select to dine_web using(true);
+create policy start_trial on subscriptions for insert to dine_web with check(paid=false);
+create policy change_subscription on subscriptions for update to dine_web using(current_setting('app.platform',true)='yes');
+create policy view_prices on subscription_plans for select to dine_web using(true);
+create policy change_prices on subscription_plans for update to dine_web using(current_setting('app.platform',true)='yes');
+create policy contact on requests for insert to dine_web with check(done=false);
+create policy support on requests to dine_web using(current_setting('app.platform',true)='yes');
+create policy record on audit_logs for insert to dine_web with check(actor=nullif(current_setting('app.actor',true),'')::uuid);
+create policy view_log on audit_logs for select to dine_web using(current_setting('app.platform',true)='yes');
+create policy totals on orders for select to dine_web using(current_setting('app.platform',true)='yes');
+revoke delete on restaurants,orders,order_items,table_sessions,restaurant_tables,menu_items,menu_categories,menu_item_variants,add_ons,feedback,waiter_requests from dine_app;
+revoke all on subscriptions from dine_app;
+grant select on subscriptions to dine_app;
+revoke update on restaurants from dine_app;
+grant update(name,logo,upi) on restaurants to dine_app;
