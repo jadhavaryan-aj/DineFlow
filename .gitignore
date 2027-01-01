@@ -1,0 +1,23 @@
+node_modules
+.next
+.env*
+!.env.example
+*.tsbuildinfo
+.local-db
+
+# Local machine, build caches, previews and private operational files
+.DS_Store
+.vercel/
+previews/
+*.log
+*.dump
+*.dump.age
+*.pem
+*.key
+*.p12
+*.env
+*.env.*
+*login.txt
+database-access.txt
+backup-recovery-key.txt
+!.env.example
